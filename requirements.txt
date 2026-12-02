@@ -1,7 +1,0 @@
-NewMemoryRegistry()	Initialize the map and return registry	None
-Register()	Validate backend, check duplicate ID, insert into map	Write lock
-Get()	Find backend using ID	Read lock
-GetByModel()	Iterate through map and collect matching models	Read lock
-List()	Return all registered backends	Read lock
-Update()	Check existence and replace backend data	Write lock
-Remove()	Delete backend using ID	Write lock

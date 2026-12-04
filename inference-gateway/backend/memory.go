@@ -59,3 +59,13 @@ func (mr *MemoryRegistry) GetByModel(modelName string) ([]Backend,error){
 	}
 	return result,nil
 }
+
+func(mr *MemoryRegistry) List() []Backend{
+	result := make([]Backend,0,len(mr.backends))
+	mr.mu.RLock()
+	defer mr.mu.RUnlock()
+	for _,b:= range mr.backends{
+		result = append(result,b)
+	}
+	return result
+}

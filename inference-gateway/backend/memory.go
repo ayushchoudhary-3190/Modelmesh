@@ -69,3 +69,16 @@ func(mr *MemoryRegistry) List() []Backend{
 	}
 	return result
 }
+
+func(mr *MemoryRegistry) Update(backend Backend) error{
+	if err:= backend.Validate();err!=nil{
+		return err 
+	}
+	mr.mu.Lock()
+	defer mr.mu.Unlock()
+	if _, exists := mr.backends[backend.ID]; !exists {
+    	return ErrorBackendAbsent
+	}
+	mr.backends[backend.ID]= backend
+	return nil
+}

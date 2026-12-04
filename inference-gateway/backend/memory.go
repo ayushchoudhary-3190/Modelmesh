@@ -45,5 +45,17 @@ func(mr *MemoryRegistry) Get(id string) (*Backend,error){
 		return &backend,nil
 	}
 
-	return nil,errors.New("Can't access backend with given ID")
+	return nil,ErrorBackendAbsent
+}
+// GetByModel to be used in routing to check server availability by model name 
+func (mr *MemoryRegistry) GetByModel(modelName string) ([]Backend,error){
+	var result []Backend
+	mr.mu.RLock()
+	defer mr.mu.RUnlock()
+	for _,b := range mr.backends{
+		if b.ModelName == modelName {
+			result = append(result,b)
+		}
+	}
+	return result,nil
 }

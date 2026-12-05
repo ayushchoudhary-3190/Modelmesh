@@ -82,3 +82,13 @@ func(mr *MemoryRegistry) Update(backend Backend) error{
 	mr.backends[backend.ID]= backend
 	return nil
 }
+
+func(mr *MemoryRegistry) Remove(backend Backend) error{
+	mr.mu.Lock()
+	defer mr.mu.Unlock()
+	if _,exists := mr.backends[backend.ID]; !exists{
+		return ErrorBackendAbsent
+	}
+	delete(mr.backends,backend.ID)
+	return nil
+}

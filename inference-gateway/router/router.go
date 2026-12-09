@@ -10,6 +10,13 @@ type Router struct{
 	strategy Strategy
 }
 
+func NewRouter(registry backend.Registry,strategy Strategy) *Router{
+	return &Router{
+		registry : registry,
+		strategy : strategy,
+	}
+}
+
 func(r *Router) Route(request gateway.Request) error{
 	//get all instances of model
 	backends,err := r.registry.GetByModel(request.Model)

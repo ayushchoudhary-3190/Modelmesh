@@ -6,10 +6,25 @@ import (
 )
 
 type Router struct{
-	registry *backend.Registry
+	registry backend.Registry
+	strategy Strategy
 }
 
-func(r *Router) Route(strategy string,request *gateway.Request) error{
+func(r *Router) Route(request gateway.Request) error{
+	//get all instances of model
+	backends,err := r.registry.GetByModel(request.Model)
+	if err!=nil{
+		return err
+	}
 	//select server instance according to strategy 
-  	
+  	backend,err := r.strategy.Select(request.Model,backends)
+    if err!=nil{
+    	return err
+    }
+
+    err := proxy.Forward(backend,request.Query)
+    if err!=nil{
+    	return err
+    }
+    return nil
 }

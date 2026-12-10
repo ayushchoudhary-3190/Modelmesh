@@ -1,7 +1,7 @@
 package gateway
 
 type Request struct{
-	UserID 	string
-	Query 	string
-	Model	string
+	UserID 	string `json:"userid"`
+	Query 	string `json:"query"`
+	Model	string `json:"model"`
 }

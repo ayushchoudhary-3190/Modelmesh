@@ -1,6 +1,9 @@
 package gateway
 
-import "net/http"
+import (
+	"net/http"
+	"strings"
+)
 
 func(req *Request) HandleRequest(r *http.Request) error{
 	err := json.NewDecoder(r.Body).Decode(&request)

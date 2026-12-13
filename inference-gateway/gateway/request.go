@@ -1,16 +1,19 @@
 package gateway
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
 )
 
-func(req *Request) HandleRequest(r *http.Request) error{
+
+
+func(h *Handler) HandleRequest(r *http.Request) error{
 	err := json.NewDecoder(r.Body).Decode(&request)
 	if err!=nil{
 		return err
 	}
-
+	//validate request fields
 	if request.UserID == ""{
 		return ErrorInvalidUserID
 	}
@@ -25,5 +28,5 @@ func(req *Request) HandleRequest(r *http.Request) error{
 	if err!= nil{
 		return err
 	}
-
+	return nil
 }

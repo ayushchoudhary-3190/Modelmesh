@@ -29,7 +29,7 @@ func(r *Router) Route(request gateway.Request) error{
     	return err
     }
 
-    err := proxy.Forward(backend,request.Query)
+    err = proxy.Forward(backend,request.Query)
     if err!=nil{
     	return err
     }

@@ -22,7 +22,7 @@ ModelMesh follows a separation-of-concerns approach, with a Go-based data plane 
 
 ### Data Plane — Go
 
-The data plane handles latency-sensitive inference traffic.
+The data plane mainly handles latency-sensitive inference traffic.
 
 | Component | Responsibility |
 |---|---|
